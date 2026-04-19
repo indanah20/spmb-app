@@ -247,50 +247,49 @@ export default function SPMBApp() {
     }
   };
 
-  const handleEditClick = (app) => {
-    // 1. Bersihkan data dari database (hilangkan spasi berlebih di awal/akhir kata)
-    // agar dropdown React bisa membaca teks "Sudah" dengan sempurna
-    const cleanData = {};
-    for (const key in app) {
-      cleanData[key] =
-        typeof app[key] === "string" ? app[key].trim() : app[key];
-    }
+const handleEditClick = (app) => {
+  // 1. Bersihkan data dari database (hilangkan spasi berlebih di awal/akhir kata)
+  // agar dropdown React bisa membaca teks "Sudah" dengan sempurna
+  const cleanData = {};
+  for (const key in app) {
+    cleanData[key] = typeof app[key] === "string" ? app[key].trim() : app[key];
+  }
 
-    // 2. Set form data dengan default value yang aman, lalu ditimpa oleh cleanData dari DB
-    setFormData({
-      ijazah: "Tidak memiliki",
-      kartu_keluarga: "Tidak memiliki",
-      akta_lahir: "Tidak memiliki",
-      ktp_bapak: "Tidak memiliki",
-      ktp_ibu: "Tidak memiliki",
-      kip: "Tidak memiliki",
-      kpc: "Tidak memiliki",
-      pkh: "Tidak memiliki",
-      sktm: "Tidak memiliki",
-      pas_foto: "Belum",
-      status_biaya_pendaftaran: "Belum",
-      ...cleanData,
-    });
+  // 2. Set form data dengan default value yang aman, lalu ditimpa oleh cleanData dari DB
+  setFormData({
+    ijazah: "Tidak memiliki",
+    kartu_keluarga: "Tidak memiliki",
+    akta_lahir: "Tidak memiliki",
+    ktp_bapak: "Tidak memiliki",
+    ktp_ibu: "Tidak memiliki",
+    kip: "Tidak memiliki",
+    kpc: "Tidak memiliki",
+    pkh: "Tidak memiliki",
+    sktm: "Tidak memiliki",
+    pas_foto: "Belum",
+    status_biaya_pendaftaran: "Belum",
+    ...cleanData,
+  });
 
-    setEditingApplicantId(app.id);
-    setView("admin-edit");
+  setEditingApplicantId(app.id);
+  setView("admin-edit");
 
-    // 3. Tarik data API Wilayah jika pendaftar sudah memilih provinsi/kabupaten
-    if (app.provinsiId) {
-      fetch(
-        `https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${app.provinsiId}.json`,
-      )
-        .then((r) => r.json())
-        .then((data) => setRegencies(data));
-    }
-    if (app.kabupatenId) {
-      fetch(
-        `https://www.emsifa.com/api-wilayah-indonesia/api/districts/${app.kabupatenId}.json`,
-      )
-        .then((r) => r.json())
-        .then((data) => setDistricts(data));
-    }
-  };
+  // 3. Tarik data API Wilayah jika pendaftar sudah memilih provinsi/kabupaten
+  if (app.provinsiId) {
+    fetch(
+      `https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${app.provinsiId}.json`,
+    )
+      .then((r) => r.json())
+      .then((data) => setRegencies(data));
+  }
+  if (app.kabupatenId) {
+    fetch(
+      `https://www.emsifa.com/api-wilayah-indonesia/api/districts/${app.kabupatenId}.json`,
+    )
+      .then((r) => r.json())
+      .then((data) => setDistricts(data));
+  }
+};
 
   // --- UPDATE: MENYIMPAN PERUBAHAN EDIT KE DATABASE ---
   const saveEdit = async () => {
