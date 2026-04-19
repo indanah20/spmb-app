@@ -37,7 +37,7 @@ import {
 } from "lucide-react";
 
 // TENTUKAN URL API KAMU DI SINI
-const API_BASE_URL = "http://localhost/spmb-api";
+const API_BASE_URL = "https://indanah.free.nf/spmb-api";
 
 export default function SPMBApp() {
   const [view, setView] = useState("login");
